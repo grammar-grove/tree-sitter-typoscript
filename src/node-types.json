@@ -302,6 +302,11 @@
   },
   {
     "type": "identifier",
+    "named": false,
+    "fields": {}
+  },
+  {
+    "type": "identifier",
     "named": true,
     "fields": {}
   },

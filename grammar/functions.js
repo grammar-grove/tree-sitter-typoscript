@@ -7,10 +7,8 @@
  * @returns {*} A Tree-sitter-style grammar rule.
  */
 function repeatedStringWithConstants($, stringForRegex) {
-    const regex = '[^\\' + stringForRegex + ']';
-    return optional(repeat1(choice(
-        $.constant,
-        new RegExp(regex))));
+  const regex = "[^\\" + stringForRegex + "]";
+  return optional(repeat1(choice($.constant, new RegExp(regex))));
 }
 
 /**
@@ -24,15 +22,14 @@ function repeatedStringWithConstants($, stringForRegex) {
  * @returns {*} A Tree-sitter-style grammar rule.
  */
 function stringWithConstantsSeq($, startString, endString, endStringForRegex) {
-    if (typeof (endString) === 'undefined') {
-        endString = startString;
-    }
-    if (typeof (endStringForRegex) === 'undefined') {
-        endStringForRegex = endString;
-    }
-    return seq(startString, repeatedStringWithConstants($, endStringForRegex), endString);
+  if (typeof endString === "undefined") {
+    endString = startString;
+  }
+  if (typeof endStringForRegex === "undefined") {
+    endStringForRegex = endString;
+  }
+  return seq(startString, repeatedStringWithConstants($, endStringForRegex), endString);
 }
-
 
 /**
  * Creates a pattern that matches a single escaped character for a specific quote
@@ -43,9 +40,7 @@ function stringWithConstantsSeq($, startString, endString, endStringForRegex) {
  * @returns {*} A Tree-sitter-style grammar rule.
  */
 function symfonyEscapeSequence($, quote) {
-    return token(seq('\\', choice(
-        quote, '\\', 'n', 'r', 't', 'b', 'f', 'v',
-    )));
+  return token(seq("\\", choice(quote, "\\", "n", "r", "t", "b", "f", "v")));
 }
 
 /**
@@ -57,18 +52,11 @@ function symfonyEscapeSequence($, quote) {
  * @returns {*} A Tree-sitter-style grammar rule.
  */
 function symfonyString($, quote) {
-    return seq(
-        quote,
-        repeat(choice(
-            $.constant,
-            symfonyEscapeSequence($, quote),
-            quote === '"' ? /[^"\\]/ : /[^'\\]/,
-            '{',
-            '}',
-            '\\',
-        )),
-        quote,
-    );
+  return seq(
+    quote,
+    repeat(choice($.constant, symfonyEscapeSequence($, quote), quote === '"' ? /[^"\\]/ : /[^'\\]/, "{", "}", "\\")),
+    quote,
+  );
 }
 
 /**
@@ -79,7 +67,7 @@ function symfonyString($, quote) {
  * @returns {*} A Tree-sitter-style grammar rule.
  */
 function sep(separator, rule) {
-    return optional(sep1(separator, rule));
+  return optional(sep1(separator, rule));
 }
 
 /**
@@ -90,7 +78,7 @@ function sep(separator, rule) {
  * @returns {*} A Tree-sitter-style grammar rule.
  */
 function sep1(separator, rule) {
-    return seq(rule, repeat(seq(separator, rule)));
+  return seq(rule, repeat(seq(separator, rule)));
 }
 
 /**
@@ -101,10 +89,10 @@ function sep1(separator, rule) {
  * @returns {string} A regex fragment supporting case-insensitive matching for the character.
  */
 function toCaseInsensitive(a) {
-    const ca = a.charCodeAt(0);
-    if (ca >= 97 && ca <= 122) return `[${a}${a.toUpperCase()}]`;
-    if (ca >= 65 && ca <= 90) return `[${a.toLowerCase()}${a}]`;
-    return a;
+  const ca = a.charCodeAt(0);
+  if (ca >= 97 && ca <= 122) return `[${a}${a.toUpperCase()}]`;
+  if (ca >= 65 && ca <= 90) return `[${a.toLowerCase()}${a}]`;
+  return a;
 }
 
 /**
@@ -114,15 +102,12 @@ function toCaseInsensitive(a) {
  * @returns {RegExp} A case-insensitive regular expression.
  */
 function caseInsensitive(keyword) {
-    return new RegExp(keyword
-        .split('')
-        .map(toCaseInsensitive)
-        .join(''));
+  return new RegExp(keyword.split("").map(toCaseInsensitive).join(""));
 }
 
 module.exports = {
-    stringWithConstantsSeq,
-    symfonyString,
-    sep,
-    caseInsensitive,
+  stringWithConstantsSeq,
+  symfonyString,
+  sep,
+  caseInsensitive,
 };

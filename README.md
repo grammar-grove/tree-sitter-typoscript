@@ -1,29 +1,38 @@
 # tree-sitter-typoscript
 
-[TypoScript](https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/) grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter).
+[![CI](https://github.com/grammar-grove/tree-sitter-typoscript/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-typoscript/actions/workflows/ci.yml)
 
-## Supported TYPO3 versions
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for
+[TypoScript](https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/), maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-This grammar supports most of the current state of the TypoScript syntax and partially supports legacy features.
-Almost full support should be available for TYPO3 9 and newer. Older versions are only partially supported.
+## Origin
 
-## Conditions and Symfony Expression Language
+Forked from [Teddytrombone/tree-sitter-typoscript](https://github.com/Teddytrombone/tree-sitter-typoscript) and detached
+from its fork network. Upstream changes are merged in by hand; the
+[polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-With TYPO3 v9 the [Symfony Expression Language (SEL)](https://symfony.com/doc/current/reference/formats/expression_language.html) is used for conditions.
-This grammar has full support for all SEL syntax features and builtin objects and functions of TYPO3.
+## Use
 
-## Known limitations
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-### Legacy conditions
+## Develop
 
-As it is not possible to distinguish between legacy and symfony based conditions, legacy conditions are parsed as they would use
-SEL syntax. So there could be errors and highlighting of the conditions for example could be wrong.
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-### Reference assignments
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-There are some limitations with [references](https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Syntax/Operators/Index.html#references-with).
-If you use an assignments with HTML tags, this cannot be distinguished properly from references with tree-sitter.
-As it would require to have a look at the whole content and decide afterwards, which is not possible.
-We've done our best to parse such cases properly, but the operator in this case cannot be correctly parsed and highlighted.
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-Maybe this could be achieved with an external scanner. Feel free to make an PR 😉
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.
